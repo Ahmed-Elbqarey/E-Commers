@@ -50,6 +50,7 @@ function Cart() {
   });
   const [formErrors, setFormErrors] = useState({});
   const navigate = useNavigate();
+  const isAuthenticated = !!localStorage.getItem('token');
 
   useEffect(() => {
     loadCart();
@@ -331,16 +332,34 @@ function Cart() {
                 </Box>
               </Box>
 
-              <Button
-                variant="contained"
-                color="primary"
-                fullWidth
-                size="large"
-                onClick={() => setCheckoutDialogOpen(true)}
-                sx={{ py: 1.5, fontWeight: 'bold' }}
-              >
-                Proceed to Checkout
-              </Button>
+              {isAuthenticated ? (
+                <Button
+                  variant="contained"
+                  color="primary"
+                  fullWidth
+                  size="large"
+                  onClick={() => setCheckoutDialogOpen(true)}
+                  sx={{ py: 1.5, fontWeight: 'bold' }}
+                >
+                  Proceed to Checkout
+                </Button>
+              ) : (
+                <>
+                  <Alert severity="info" sx={{ mb: 2 }}>
+                    Sign in to place your order. Your cart is saved on this device.
+                  </Alert>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    fullWidth
+                    size="large"
+                    onClick={() => navigate('/login')}
+                    sx={{ py: 1.5, fontWeight: 'bold' }}
+                  >
+                    Sign in to Checkout
+                  </Button>
+                </>
+              )}
             </CardContent>
           </Card>
         </Grid>
