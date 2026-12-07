@@ -89,8 +89,8 @@ function Navbar() {
   };
 
   const navItems = [
-    { text: 'Products', path: '/products', icon: <Store />, show: isAuthenticated },
-    { text: 'Cart', path: '/cart', icon: <ShoppingCart />, show: isAuthenticated, badge: cartItemsCount },
+    { text: 'Products', path: '/products', icon: <Store />, show: true },
+    { text: 'Cart', path: '/cart', icon: <ShoppingCart />, show: true, badge: cartItemsCount },
     { text: 'My Orders', path: '/my-orders', icon: <Receipt />, show: isAuthenticated },
     { text: 'Admin', path: '/admin', icon: <Dashboard />, show: isAuthenticated && isAdmin },
   ];
@@ -150,6 +150,36 @@ function Navbar() {
             </ListItem>
           )
         ))}
+        {!isAuthenticated && (
+          <>
+            <ListItem
+              button
+              onClick={() => {
+                navigate('/login');
+                setDrawerOpen(false);
+              }}
+              sx={{ p: 2, mx: 1, mb: 1, borderRadius: 2 }}
+            >
+              <ListItemText
+                primary="Login"
+                primaryTypographyProps={{ fontWeight: 'medium', fontSize: '1rem' }}
+              />
+            </ListItem>
+            <ListItem
+              button
+              onClick={() => {
+                navigate('/register');
+                setDrawerOpen(false);
+              }}
+              sx={{ p: 2, mx: 1, mb: 1, borderRadius: 2 }}
+            >
+              <ListItemText
+                primary="Register"
+                primaryTypographyProps={{ fontWeight: 'medium', fontSize: '1rem' }}
+              />
+            </ListItem>
+          </>
+        )}
         {isAuthenticated && (
           <ListItem 
             button 
@@ -228,56 +258,13 @@ function Navbar() {
             
             {!isMobile && (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                {isAuthenticated ? (
-                  <>
-                    {navItems.map((item) => (
-                      item.show && (
-                        <Button
-                          key={item.text}
-                          color="inherit"
-                          component={RouterLink}
-                          to={item.path}
-                          sx={{
-                            color: 'white',
-                            px: 2,
-                            py: 1,
-                            borderRadius: 2,
-                            textTransform: 'none',
-                            fontWeight: 'medium',
-                            fontSize: '0.9rem',
-                            '&:hover': {
-                              backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                              transform: 'translateY(-1px)',
-                              transition: 'all 0.3s ease'
-                            },
-                          }}
-                          startIcon={
-                            item.badge ? (
-                              <Badge 
-                                badgeContent={item.badge} 
-                                color="error"
-                                sx={{ 
-                                  '& .MuiBadge-badge': { 
-                                    fontSize: '0.7rem',
-                                    minWidth: '18px',
-                                    height: '18px'
-                                  } 
-                                }}
-                              >
-                                {item.icon}
-                              </Badge>
-                            ) : (
-                              item.icon
-                            )
-                          }
-                        >
-                          {item.text}
-                        </Button>
-                      )
-                    ))}
-                    <Button 
-                      color="inherit" 
-                      onClick={handleLogout}
+                {navItems.map((item) => (
+                  item.show && (
+                    <Button
+                      key={item.text}
+                      color="inherit"
+                      component={RouterLink}
+                      to={item.path}
                       sx={{
                         color: 'white',
                         px: 2,
@@ -286,17 +273,58 @@ function Navbar() {
                         textTransform: 'none',
                         fontWeight: 'medium',
                         fontSize: '0.9rem',
-                        backgroundColor: 'rgba(255,255,255,0.1)',
                         '&:hover': {
-                          backgroundColor: 'rgba(255,255,255,0.2)',
+                          backgroundColor: 'rgba(255, 255, 255, 0.15)',
                           transform: 'translateY(-1px)',
                           transition: 'all 0.3s ease'
                         },
                       }}
+                      startIcon={
+                        item.badge ? (
+                          <Badge 
+                            badgeContent={item.badge} 
+                            color="error"
+                            sx={{ 
+                              '& .MuiBadge-badge': { 
+                                fontSize: '0.7rem',
+                                minWidth: '18px',
+                                height: '18px'
+                              } 
+                            }}
+                          >
+                            {item.icon}
+                          </Badge>
+                        ) : (
+                          item.icon
+                        )
+                      }
                     >
-                      Logout
+                      {item.text}
                     </Button>
-                  </>
+                  )
+                ))}
+                {isAuthenticated ? (
+                  <Button 
+                    color="inherit" 
+                    onClick={handleLogout}
+                    sx={{
+                      color: 'white',
+                      px: 2,
+                      py: 1,
+                      borderRadius: 2,
+                      textTransform: 'none',
+                      fontWeight: 'medium',
+                      fontSize: '0.9rem',
+                      backgroundColor: 'rgba(255,255,255,0.1)',
+                      '&:hover': {
+                        backgroundColor: 'rgba(255,255,255,0.2)',
+                        transform: 'translateY(-1px)',
+                        transition: 'all 0.3s ease'
+                      },
+                    }}
+                  >
+                    Logout
+                  </Button>
                 ) : (
                   <>
                     <Button
