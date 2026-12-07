@@ -28,7 +28,7 @@ import {
   LocalShipping,
   Security
 } from '@mui/icons-material';
-import axios from 'axios';
+import { fetchProducts, isDemoMode } from '../services/products';
 
 function Products() {
   const theme = useTheme();
@@ -41,11 +41,11 @@ function Products() {
   const [favorites, setFavorites] = useState([]);
 
   useEffect(() => {
-    const fetchProducts = async () => {
+    const loadProducts = async () => {
       try {
         setLoading(true);
-        const res = await axios.get('http://localhost:5000/api/products');
-        setProducts(res.data);
+        const data = await fetchProducts();
+        setProducts(data);
         setError('');
       } catch (err) {
         console.error('Error fetching products:', err);
@@ -55,7 +55,7 @@ function Products() {
       }
     };
 
-    fetchProducts();
+    loadProducts();
   }, []);
 
   const handleAddToCart = (product) => {
@@ -169,6 +169,12 @@ function Products() {
         </Typography>
       </Box>
       
+      {isDemoMode() && (
+        <Alert severity="info" sx={{ mb: 3, borderRadius: 2 }}>
+          Demo catalogue: the store API is not connected in this preview, so checkout is unavailable.
+        </Alert>
+      )}
+
       {successMessage && (
         <Alert 
           severity="success" 
