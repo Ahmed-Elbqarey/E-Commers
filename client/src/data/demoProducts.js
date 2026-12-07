@@ -1,0 +1,78 @@
+// Sample catalogue shown only when the store API cannot be reached (the static demo
+// on Vercel has no backend). The real API stays the primary source whenever it answers.
+const demoProducts = [
+  {
+    _id: 'demo-1',
+    name: 'Wireless Headphones',
+    description: 'Over-ear Bluetooth headphones with active noise cancelling and 30 hours of playback.',
+    price: 89,
+    image: '/demo/headphones.svg',
+    category: 'Electronics',
+    stock: 12,
+  },
+  {
+    _id: 'demo-2',
+    name: 'Smart Watch',
+    description: 'Fitness tracking, heart-rate monitoring and notifications on a 1.8-inch AMOLED display.',
+    price: 129,
+    image: '/demo/smartwatch.svg',
+    category: 'Electronics',
+    stock: 7,
+  },
+  {
+    _id: 'demo-3',
+    name: 'Leather Backpack',
+    description: 'Full-grain leather daypack with a padded 15-inch laptop sleeve.',
+    price: 75,
+    image: '/demo/backpack.svg',
+    category: 'Fashion',
+    stock: 18,
+  },
+  {
+    _id: 'demo-4',
+    name: 'Running Sneakers',
+    description: 'Lightweight mesh running shoes with a cushioned sole for daily training.',
+    price: 65,
+    image: '/demo/sneakers.svg',
+    category: 'Fashion',
+    stock: 25,
+  },
+  {
+    _id: 'demo-5',
+    name: 'Coffee Maker',
+    description: '12-cup drip coffee maker with a timer and a reusable filter.',
+    price: 49,
+    image: '/demo/coffee.svg',
+    category: 'Home',
+    stock: 9,
+  },
+  {
+    _id: 'demo-6',
+    name: 'Desk Lamp',
+    description: 'Adjustable LED desk lamp with three colour temperatures and a USB charging port.',
+    price: 35,
+    image: '/demo/lamp.svg',
+    category: 'Home',
+    stock: 30,
+  },
+  {
+    _id: 'demo-7',
+    name: 'Bluetooth Speaker',
+    description: 'Portable waterproof speaker with 12 hours of battery and a built-in microphone.',
+    price: 55,
+    image: '/demo/speaker.svg',
+    category: 'Electronics',
+    stock: 14,
+  },
+  {
+    _id: 'demo-8',
+    name: 'Sunglasses',
+    description: 'Polarised UV400 sunglasses with a lightweight acetate frame.',
+    price: 40,
+    image: '/demo/sunglasses.svg',
+    category: 'Fashion',
+    stock: 21,
+  },
+];
+
+export default demoProducts;
