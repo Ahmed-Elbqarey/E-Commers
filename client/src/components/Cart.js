@@ -35,6 +35,7 @@ import {
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { isApiAvailable } from '../services/products';
 
 function Cart() {
   const [cartItems, setCartItems] = useState([]);
@@ -51,9 +52,20 @@ function Cart() {
   const [formErrors, setFormErrors] = useState({});
   const navigate = useNavigate();
   const isAuthenticated = !!localStorage.getItem('token');
+  const [apiAvailable, setApiAvailable] = useState(null);
 
   useEffect(() => {
     loadCart();
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    isApiAvailable().then(available => {
+      if (active) setApiAvailable(available);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const loadCart = () => {
@@ -332,7 +344,23 @@ function Cart() {
                 </Box>
               </Box>
 
-              {isAuthenticated ? (
+              {apiAvailable === false ? (
+                <>
+                  <Alert severity="info" sx={{ mb: 2 }}>
+                    Checkout is not available in the demo version. Run the API locally to place orders.
+                  </Alert>
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    fullWidth
+                    size="large"
+                    disabled
+                    sx={{ py: 1.5, fontWeight: 'bold' }}
+                  >
+                    Checkout unavailable
+                  </Button>
+                </>
+              ) : isAuthenticated ? (
                 <Button
                   variant="contained"
                   color="primary"
