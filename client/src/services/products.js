@@ -1,7 +1,7 @@
 import axios from 'axios';
 import demoProducts from '../data/demoProducts';
-import { API_BASE } from '../config';
 
+const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 const API_TIMEOUT = 4000;
 
 // True once we have learned that no API is reachable in this browser.
@@ -16,13 +16,7 @@ export async function fetchProducts() {
     demoMode = false;
     return res.data;
   } catch (err) {
-    const status = err.response && err.response.status;
-    // 503 means the API is deployed but its database is not reachable yet.
-    if (status === 503) {
-      demoMode = true;
-      return demoProducts;
-    }
-    // Any other error response means the API is there and answered.
+    // An error response means the API is there and answered; only an unreachable API is a demo.
     if (err.response) {
       throw err;
     }
