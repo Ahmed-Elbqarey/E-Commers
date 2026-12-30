@@ -34,7 +34,6 @@ import {
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { API_BASE } from '../config';
 
 function MyOrders() {
   const [orders, setOrders] = useState([]);
@@ -58,7 +57,7 @@ function MyOrders() {
         return;
       }
 
-      const response = await axios.get(`${API_BASE}/api/orders/myorders`, {
+      const response = await axios.get('http://localhost:5000/api/orders/myorders', {
         headers: { 'x-auth-token': token }
       });
       setOrders(response.data);
@@ -78,7 +77,7 @@ function MyOrders() {
     setCancelling(true);
     try {
       const token = localStorage.getItem('token');
-      await axios.put(`${API_BASE}/api/orders/${orderId}/cancel`, {}, {
+      await axios.put(`http://localhost:5000/api/orders/${orderId}/cancel`, {}, {
         headers: { 'x-auth-token': token }
       });
       

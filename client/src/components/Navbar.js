@@ -19,7 +19,6 @@ import {
 import { Menu, ShoppingCart, Dashboard, Receipt, Store } from '@mui/icons-material';
 import { jwtDecode } from 'jwt-decode';
 import axios from 'axios';
-import { API_BASE } from '../config';
 
 function Navbar() {
   const theme = useTheme();
@@ -63,7 +62,7 @@ function Navbar() {
 
   const checkUserStatus = async () => {
     try {
-      const res = await axios.get(`${API_BASE}/api/auth/me`, {
+      const res = await axios.get('http://localhost:5000/api/auth/me', {
         headers: { 'x-auth-token': token }
       });
       if (res.data.isBlocked) {

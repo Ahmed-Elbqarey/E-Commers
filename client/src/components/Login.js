@@ -12,7 +12,6 @@ import {
 } from '@mui/material';
 import { Phone, Lock, Login as LoginIcon } from '@mui/icons-material';
 import axios from 'axios';
-import { API_BASE } from '../config';
 
 function Login() {
   const theme = useTheme();
@@ -48,7 +47,7 @@ function Login() {
     if (Object.keys(validationErrors).length > 0) return;
     
     try {
-      const res = await axios.post(`${API_BASE}/api/auth/login`, formData);
+      const res = await axios.post('http://localhost:5000/api/auth/login', formData);
       localStorage.setItem('token', res.data.token);
       navigate('/products');
     } catch (err) {

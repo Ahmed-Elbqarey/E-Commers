@@ -12,7 +12,6 @@ import {
 } from '@mui/material';
 import { Person, Phone, Lock, PersonAdd } from '@mui/icons-material';
 import axios from 'axios';
-import { API_BASE } from '../config';
 
 function Register() {
   const theme = useTheme();
@@ -52,7 +51,7 @@ function Register() {
     if (Object.keys(validationErrors).length > 0) return;
     
     try {
-      await axios.post(`${API_BASE}/api/auth/register`, formData);
+      await axios.post('http://localhost:5000/api/auth/register', formData);
       navigate('/login');
     } catch (err) {
       setError(err.response?.data?.message || 'User already exists');

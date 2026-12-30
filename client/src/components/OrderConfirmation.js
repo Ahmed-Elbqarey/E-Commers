@@ -22,7 +22,6 @@ import {
   Receipt,
 } from '@mui/icons-material';
 import axios from 'axios';
-import { API_BASE } from '../config';
 
 function OrderConfirmation() {
   const [order, setOrder] = useState(null);
@@ -43,7 +42,7 @@ function OrderConfirmation() {
         return;
       }
 
-      const response = await axios.get(`${API_BASE}/api/orders/${id}`, {
+      const response = await axios.get(`http://localhost:5000/api/orders/${id}`, {
         headers: { 'x-auth-token': token }
       });
       setOrder(response.data);

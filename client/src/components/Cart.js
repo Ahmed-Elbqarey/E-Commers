@@ -36,7 +36,6 @@ import {
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { isApiAvailable } from '../services/products';
-import { API_BASE } from '../config';
 
 function Cart() {
   const [cartItems, setCartItems] = useState([]);
@@ -172,7 +171,7 @@ function Cart() {
       return;
     }
 
-    axios.post(`${API_BASE}/api/orders`, orderData, {
+    axios.post('http://localhost:5000/api/orders', orderData, {
       headers: { 'x-auth-token': token }
     })
     .then(response => {
