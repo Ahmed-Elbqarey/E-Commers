@@ -188,3 +188,5 @@ Full-stack e-commerce app with user accounts, cart, checkout and an admin dashbo
 - **User Analytics**: New users in last 7 days
 - **Order Management**: Full control over order status
 - **Contact Information**: Phone numbers and addresses for delivery 
+
+> Deployed on Vercel: the React app is served from `client/build`, the API runs from `api/`.
