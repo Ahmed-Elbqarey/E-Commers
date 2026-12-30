@@ -1,6 +1,0 @@
-{
-  "installCommand": "npm install --omit=dev --no-audit --no-fund",
-  "buildCommand": "cd client && npm install --no-audit --no-fund && npm run build",
-  "outputDirectory": "client/build",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
