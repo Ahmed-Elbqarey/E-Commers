@@ -9,7 +9,9 @@
     "client": "cd client && npm start",
     "dev:full": "concurrently \"npm run dev\" \"npm run client\"",
     "build": "cd client && npm run build",
-    "install:all": "npm install && cd client && npm install"
+    "install:all": "npm install && cd client && npm install",
+    "seed": "node scripts/seed.js",
+    "test:api": "node scripts/e2e-test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -26,7 +28,8 @@
   },
   "devDependencies": {
     "concurrently": "^8.0.1",
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "mongodb-memory-server": "^10.0.0"
   },
   "engines": {
     "node": ">=14.0.0",
