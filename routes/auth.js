@@ -43,21 +43,10 @@ router.post('/register', async (req, res) => {
         const salt = await bcrypt.genSalt(10);
         user.password = await bcrypt.hash(password, salt);
 
-        // The public demo has no admin watching the approval queue, so new
-        // accounts are approved on signup when DEMO_AUTO_APPROVE is on.
-        const autoApprove = process.env.DEMO_AUTO_APPROVE === 'true';
-        if (autoApprove) {
-            user.isApproved = true;
-        }
-
         await user.save();
         console.log('User saved successfully');
 
-        res.status(201).json({
-            message: autoApprove
-                ? 'تم إنشاء الحساب بنجاح. يمكنك تسجيل الدخول الآن.'
-                : 'تم التسجيل بنجاح. يرجى انتظار موافقة الإدارة.'
-        });
+        res.status(201).json({ message: 'تم التسجيل بنجاح. يرجى انتظار موافقة الإدارة.' });
     } catch (err) {
         console.error('Registration error details:', {
             message: err.message,
