@@ -180,3 +180,5 @@ Full-stack e-commerce app with user accounts, cart, checkout and an admin dashbo
 - **User Analytics**: New users in last 7 days
 - **Order Management**: Full control over order status
 - **Contact Information**: Phone numbers and addresses for delivery 
+
+> The site is deployed on Vercel from the `client` directory.
