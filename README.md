@@ -9,14 +9,6 @@ Full-stack e-commerce app with user accounts, cart, checkout and an admin dashbo
 - Order status flow: pending, processing, shipped, delivered; users can cancel pending orders
 - Admin: manage users, products and orders, plus a stats dashboard
 
-**Live demo:** https://e-commers-opal.vercel.app — the React app and the API are deployed together on Vercel. The API runs as serverless functions in `api/` (so it is served from the same domain, no CORS and no separate host) and stores its data in MongoDB Atlas. New accounts are approved automatically in the public demo (`DEMO_AUTO_APPROVE=true`) so visitors can try the whole flow; the admin approval queue is still part of the code and works when that flag is off.
-
-**Environment variables (Vercel):** `MONGO_URI`, `JWT_SECRET`, `DEMO_AUTO_APPROVE=true`.
-
-**Seeding the catalogue and the admin account:** `MONGO_URI="..." ADMIN_PHONE=01xxxxxxxxx ADMIN_PASSWORD=... node scripts/seed.js`.
-
-**API end-to-end check:** `node scripts/e2e-test.js` runs the full flow (products → register → login → order → admin views → cancel) against an in-memory MongoDB.
-
 
 ## Features
 
@@ -188,5 +180,3 @@ Full-stack e-commerce app with user accounts, cart, checkout and an admin dashbo
 - **User Analytics**: New users in last 7 days
 - **Order Management**: Full control over order status
 - **Contact Information**: Phone numbers and addresses for delivery 
-
-> Deployed on Vercel: the React app is served from `client/build`, the API runs from `api/`.
