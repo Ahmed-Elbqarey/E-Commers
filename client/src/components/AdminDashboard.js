@@ -42,6 +42,7 @@ import {
   Payment,
 } from '@mui/icons-material';
 import axios from 'axios';
+import { API_BASE } from '../config';
 
 function AdminDashboard() {
   const [tab, setTab] = useState(0);
@@ -91,7 +92,7 @@ function AdminDashboard() {
   const fetchPendingUsers = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:5000/api/admin/pending-users', {
+      const res = await axios.get(`${API_BASE}/api/admin/pending-users`, {
         headers: { 'x-auth-token': token }
       });
       setPendingUsers(res.data);
@@ -103,7 +104,7 @@ function AdminDashboard() {
   const fetchUsers = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:5000/api/admin/users', {
+      const res = await axios.get(`${API_BASE}/api/admin/users`, {
         headers: { 'x-auth-token': token }
       });
       setUsers(res.data);
@@ -114,7 +115,7 @@ function AdminDashboard() {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/products');
+      const res = await axios.get(`${API_BASE}/api/products`);
       setProducts(res.data);
     } catch (err) {
       console.error('Error fetching products:', err);
@@ -124,7 +125,7 @@ function AdminDashboard() {
   const fetchOrders = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:5000/api/orders', {
+      const res = await axios.get(`${API_BASE}/api/orders`, {
         headers: { 'x-auth-token': token }
       });
       setOrders(res.data);
@@ -163,7 +164,7 @@ function AdminDashboard() {
     try {
       const token = localStorage.getItem('token');
       await axios.put(
-        `http://localhost:5000/api/admin/approve-user/${userId}`,
+        `${API_BASE}/api/admin/approve-user/${userId}`,
         {},
         {
           headers: { 'x-auth-token': token }
@@ -181,7 +182,7 @@ function AdminDashboard() {
     if (window.confirm('Are you sure you want to block this user?')) {
       try {
         const token = localStorage.getItem('token');
-        await axios.put(`http://localhost:5000/api/admin/users/${id}/block`, {}, {
+        await axios.put(`${API_BASE}/api/admin/users/${id}/block`, {}, {
           headers: { 'x-auth-token': token }
         });
         fetchUsers();
@@ -196,7 +197,7 @@ function AdminDashboard() {
     if (window.confirm('Are you sure you want to unblock this user?')) {
       try {
         const token = localStorage.getItem('token');
-        await axios.put(`http://localhost:5000/api/admin/users/${id}/unblock`, {}, {
+        await axios.put(`${API_BASE}/api/admin/users/${id}/unblock`, {}, {
           headers: { 'x-auth-token': token }
         });
         fetchUsers();
@@ -238,11 +239,11 @@ function AdminDashboard() {
     try {
       const token = localStorage.getItem('token');
       if (editProductId) {
-        await axios.put(`http://localhost:5000/api/products/${editProductId}`, productForm, {
+        await axios.put(`${API_BASE}/api/products/${editProductId}`, productForm, {
           headers: { 'x-auth-token': token }
         });
       } else {
-        await axios.post('http://localhost:5000/api/products', productForm, {
+        await axios.post(`${API_BASE}/api/products`, productForm, {
           headers: { 'x-auth-token': token }
         });
       }
@@ -257,7 +258,7 @@ function AdminDashboard() {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
         const token = localStorage.getItem('token');
-        await axios.delete(`http://localhost:5000/api/products/${id}`, {
+        await axios.delete(`${API_BASE}/api/products/${id}`, {
           headers: { 'x-auth-token': token }
         });
         fetchProducts();
@@ -270,7 +271,7 @@ function AdminDashboard() {
   const handleUpdateOrderStatus = async (orderId, newStatus) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.put(`http://localhost:5000/api/orders/${orderId}/status`, 
+      await axios.put(`${API_BASE}/api/orders/${orderId}/status`, 
         { status: newStatus },
         { headers: { 'x-auth-token': token } }
       );
@@ -340,7 +341,7 @@ function AdminDashboard() {
     if (!window.confirm('Are you sure you want to permanently delete this order?')) return;
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://localhost:5000/api/orders/${orderId}`, {
+      await axios.delete(`${API_BASE}/api/orders/${orderId}`, {
         headers: { 'x-auth-token': token }
       });
       setOrders(prev => prev.filter(o => o._id !== orderId));
